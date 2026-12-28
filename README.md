@@ -76,7 +76,7 @@ sudo apt install -y python3-venv python3-pip i2c-tools nodejs npm
 sudo raspi-config nonint do_i2c 0
 sudo usermod -aG i2c,video "$USER"
 
-git clone https://github.com/aleksaKis/station.git pi-station
+git clone https://github.com/aleksaKis/pi-station.git
 cd pi-station
 ./install.sh
 ```
