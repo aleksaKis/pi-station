@@ -1,5 +1,5 @@
 [Unit]
-Description=BME680 sensor logger for Station
+Description=BME680 sensor logger for Pi Station
 After=multi-user.target
 
 [Service]

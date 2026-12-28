@@ -1,5 +1,5 @@
 [Unit]
-Description=Station camera and BME680 dashboard
+Description=Pi Station — Precision Telemetry & Home Server Hub
 After=network-online.target mediamtx.service
 Wants=network-online.target
 
@@ -17,3 +17,4 @@ RestartSec=2
 
 [Install]
 WantedBy=multi-user.target
+Alias=station.service

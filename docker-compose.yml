@@ -1,0 +1,18 @@
+services:
+  pi-station:
+    build: .
+    container_name: pi-station
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - DASH_HOST=0.0.0.0
+      - DASH_PORT=8090
+      - WHEP_URL=http://127.0.0.1:8889/cam/whep
+      - PLAYBACK_URL=http://127.0.0.1:9996
+      - ENABLE_POWER_ACTIONS=0
+      - ENABLE_SERVICE_ACTIONS=1
+    volumes:
+      - ./data:/app/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/lib/mediamtx/recordings/cam:/var/lib/mediamtx/recordings/cam:ro
+      - /etc/mediamtx.yml:/etc/mediamtx.yml:ro

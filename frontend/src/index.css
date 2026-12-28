@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #09090b;
+  --bg-sidebar: #0c0c0e;
+  --bg-card: #111113;
+  --bg-card-hover: #151518;
+  --bg-surface: #161619;
+  --bg-input: #0d0d10;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Restrained semantic telemetry palette */
+  --accent-primary: #e4e4e7;
+  --accent-blue: #60a5fa;
+  --accent-emerald: #34d399;
+  --accent-amber: #eab308;
+  --accent-rose: #f87171;
+  --accent-slate: #94a3b8;
+
+  /* Backward-compatible semantic aliases */
+  --accent-indigo: #e4e4e7;
+  --accent-sky: #60a5fa;
+  --accent-violet: #a1a1aa;
+
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  --bg-canvas: #fafafa;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9fafb;
+  --bg-surface: #f4f4f5;
+  --bg-input: #ffffff;
+
+  --border-subtle: rgba(9, 9, 11, 0.09);
+  --border-strong: rgba(9, 9, 11, 0.18);
+
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+
+  --accent-primary: #18181b;
+  --accent-blue: #2563eb;
+  --accent-emerald: #059669;
+  --accent-amber: #ca8a04;
+  --accent-rose: #dc2626;
+  --accent-slate: #475569;
+
+  --accent-indigo: #18181b;
+  --accent-sky: #2563eb;
+  --accent-violet: #52525b;
+
+  --card-shadow: 0 1px 2px rgba(9, 9, 11, 0.05);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.app-canvas {
+  background-color: var(--bg-canvas);
+}
+
+/* Crisp architectural cards — restrained 8px radius, zero candy glow */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  box-shadow: var(--card-shadow);
+}
+
+.card-interactive {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  box-shadow: var(--card-shadow);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.card-interactive:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-hover);
+}
+
+.surface-tile {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+}
+
+/* Clean semantic status indicators */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-emerald {
+  background-color: var(--accent-emerald);
+}
+
+.dot-amber {
+  background-color: var(--accent-amber);
+}
+
+.dot-rose {
+  background-color: var(--accent-rose);
+}
+
+.dot-sky {
+  background-color: var(--accent-blue);
+}
+
+.dot-muted {
+  background-color: var(--text-muted);
+  opacity: 0.55;
+}
+
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-live {
+  animation: soft-pulse 2.2s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.input-field {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+  color: var(--text-primary);
+  transition: border-color 140ms ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--border-strong);
+}
+
+/* High-contrast monochrome Vercel/Linear primary action button */
+.btn-primary {
+  background-color: var(--text-primary);
+  color: var(--bg-canvas);
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: opacity 140ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.375rem;
+  font-weight: 500;
+  transition: border-color 140ms ease, background-color 140ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface);
+}

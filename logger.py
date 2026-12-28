@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read a BME680 on I2C and append one CSV row on a fixed interval.
 
-Station's server reads this same file plus data/sensor_status.json. The script
+Pi Station's server reads this same file plus data/sensor_status.json. The script
 tries I2C address 0x76, then 0x77. Gas resistance stays blank until the heater
 is stable.
 """
